@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SinemaVakti</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --panel: #191919;
+      --panel-2: #222222;
+      --border: #2b2b2b;
+      --red: #d91b24;
+      --red-hover: #f0242e;
+      --gold: #f5b914;
+      --text: #efefef;
+      --muted: #9e9e9e;
+      --chip: #252525;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .topbar {
+      background: #161616;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark {
+      background: var(--red);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #d4d4d4;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: #d4d4d4;
+      white-space: nowrap;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-links button:hover {
+      color: #fff;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 120px;
+      max-width: 240px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: #232323;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 5px;
+      padding: 6px 10px 6px 28px;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--red);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .auth-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-ghost {
+      background: #242424;
+      color: #e5e5e5;
+      border: 1px solid #363636;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-red:hover {
+      background: var(--red-hover);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 12px 0;
+    }
+
+    .strip-box {
+      position: relative;
+      background: #151515;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .strip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .strip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-card {
+      flex: 0 0 118px;
+      background: #1c1c1c;
+      border: 1px solid #292929;
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .strip-thumb {
+      aspect-ratio: 16 / 10;
+      background: #222228;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .strip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      font-size: 1.2rem;
+      color: #777;
+    }
+
+    .strip-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 2px;
+      font-size: 0.65rem;
+      color: #bdbdbd;
+    }
+
+    .star-text {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .strip-title {
+      padding: 0 6px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .strip-badge {
+      margin: 0 6px 6px;
+      display: inline-block;
+      background: rgba(217, 27, 36, 0.22);
+      color: #ff6b72;
+      border: 1px solid rgba(217, 27, 36, 0.45);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .strip-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 5;
+    }
+
+    .strip-nav.prev { left: 4px; }
+    .strip-nav.next { right: 4px; }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr 270px;
+        align-items: start;
+      }
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: #1b1b1b;
+      color: #b8b8b8;
+      border: 1px solid #2c2c2c;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .section-header span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .poster-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .poster-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .poster-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .poster-card:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .poster-box {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: #1e1e24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-placeholder {
+      font-size: 2rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 6px 6px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0));
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .poster-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      color: #e2e2e2;
+      font-weight: 700;
+    }
+
+    .poster-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-sub-badge {
+      align-self: flex-start;
+      background: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f3f3f3;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      width: 100%;
+      text-align: left;
+      background: #1f1f1f;
+      border: 1px solid #2e2e2e;
+      color: #e4e4e4;
+      padding: 7px 9px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .genre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .genre-btn {
+      background: var(--chip);
+      border: 1px solid #303030;
+      color: #d4d4d4;
+      border-radius: 4px;
+      padding: 6px 7px;
+      font-size: 0.69rem;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .genre-btn.active, .genre-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #181818;
+      border: 1px solid #333;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .player-wrap {
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .player-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+
+    .modal-body {
+      padding: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-meta {
+      font-size: 0.74rem;
+      color: #b5b5b5;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 0.82rem;
+      color: #dcdcdc;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .file-pick-btn {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-pick-btn input {
+      display: none;
+    }
+
+    .picked-name {
+      font-size: 0.74rem;
+      color: #bdbdbd;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid #333;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="resetHome">
+        <span class="brand-mark">▶</span>
+        <span>sinemavakti</span>
+      </a>
+
+      <nav class="nav-links">
+        <button type="button" id="navAll">Videolarım</button>
+        <button type="button" id="nav2026">2026</button>
+      </nav>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Ara" />
+      </div>
+
+      <div class="auth-actions">
+        <button type="button" class="btn-red" id="openAddBtn">+ Video Ekle</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="strip-box" id="stripBox" style="display:none;">
+      <button type="button" class="strip-nav prev" id="stripPrev">‹</button>
+      <div class="strip-row" id="topStrip"></div>
+      <button type="button" class="strip-nav next" id="stripNext">›</button>
+    </div>
+
+    <div class="main-layout">
+      <main>
+        <div class="tab-bar" id="tabBar">
+          <button type="button" class="tab-btn active" data-tab="all">Eklediklerim</button>
+          <button type="button" class="tab-btn" data-tab="fav">Favoriler</button>
+        </div>
+
+        <div class="section-header">
+          <span id="gridHeading">Eklediklerim</span>
+          <span id="gridCount">0 Video</span>
+        </div>
+
+        <div class="poster-grid" id="mainGrid"></div>
+      </main>
+
+      <aside class="sidebar">
+        <div class="side-box">
+          <div class="box-head">
+            <span>🎧 Dil Seçeneği</span>
+          </div>
+          <div class="lang-list" id="langList">
+            <button type="button" class="lang-btn" data-lang="Türkçe Altyazılı">CC Türkçe Altyazılı</button>
+            <button type="button" class="lang-btn" data-lang="Türkçe Dublaj">🎙 Türkçe Dublaj</button>
+            <button type="button" class="lang-btn" data-lang="Yerli">Yerli</button>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <div class="box-head">
+            <span>☰ Türler</span>
+          </div>
+          <div class="genre-grid" id="genreGrid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="playerModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModal">×</button>
+      <div class="player-wrap">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="mTitle"></h2>
+        <div class="modal-meta" id="mMeta"></div>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-actions">
+          <label class="file-pick-btn">
+            Cihazdan Video Seç (MP4)
+            <input type="file" id="videoFileInput" accept="video/*" />
+          </label>
+          <button type="button" class="btn-ghost" id="favBtn">☆ Favori</button>
+          <button type="button" class="btn-ghost" id="delBtn">🗑 Sil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="addModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <button type="button" class="modal-close" id="closeAddBtn">×</button>
+      <div class="modal-body">
+        <h2 class="modal-title">Video Ekle</h2>
+        <form id="addForm" class="form-grid">
+          <input type="text" id="fTitle" placeholder="Video adı" required />
+          <div class="row-2">
+            <input type="text" id="fYear" placeholder="Yıl" value="2026" />
+            <input type="text" id="fRate" placeholder="Puan" value="8.0" />
+          </div>
+          <div class="row-2">
+            <select id="fGenre">
+              <option>Aksiyon</option>
+              <option>Komedi</option>
+              <option>Bilim Kurgu</option>
+              <option>Animasyon</option>
+              <option>Korku</option>
+              <option>Dram</option>
+            </select>
+            <select id="fLang">
+              <option>Türkçe Dublaj</option>
+              <option>Türkçe Altyazılı</option>
+              <option>Yerli</option>
+            </select>
+          </div>
+          <input type="text" id="fPoster" placeholder="Afiş resmi linki veya dosya adı" />
+          <input type="text" id="fVideo" placeholder="Video linki veya dosya adı (isteğe bağlı)" />
+          <div class="modal-actions">
+            <label class="file-pick-btn">
+              Cihazdan Video Seç
+              <input type="file" id="addVideoFileInput" accept="video/*" />
+            </label>
+            <span class="picked-name" id="addPickedName">Dosya seçilmedi</span>
+          </div>
+          <textarea id="fDesc" rows="3" placeholder="Açıklama..."></textarea>
+          <button type="submit" class="btn-red">Kaydet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const genres = ["Aksiyon", "Komedi", "Bilim Kurgu", "Animasyon", "Korku", "Dram"];
+    const sessionVideoUrls = {};
+
+    let items = [];
+    try {
+      const saved = localStorage.getItem("sv_catalog");
+      if (saved) items = JSON.parse(saved);
+    } catch (e) {}
+
+    let state = {
+      tab: "all",
+      search: "",
+      lang: "",
+      genre: "",
+      year: ""
+    };
+
+    let currentId = null;
+    let pendingAddUrl = null;
+    let activePlayerUrl = null;
+
+    const stripBox = document.getElementById("stripBox");
+    const topStrip = document.getElementById("topStrip");
+    const mainGrid = document.getElementById("mainGrid");
+    const gridHeading = document.getElementById("gridHeading");
+    const gridCount = document.getElementById("gridCount");
+    const genreGrid = document.getElementById("genreGrid");
+    const modal = document.getElementById("playerModal");
+    const addModal = document.getElementById("addModal");
+    const modalVideo = document.getElementById("modalVideo");
+    const favBtn = document.getElementById("favBtn");
+    const addPickedName = document.getElementById("addPickedName");
+
+    function persist() {
+      try {
+        localStorage.setItem("sv_catalog", JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function renderStrip() {
+      if (!items.length) {
+        stripBox.style.display = "none";
+        topStrip.innerHTML = "";
+        return;
+      }
+      stripBox.style.display = "block";
+      topStrip.innerHTML = items.map(function (m) {
+        const thumb = m.poster
+          ? '<img src="' + m.poster + '" alt="' + m.title + '" loading="lazy" />'
+          : '<span class="thumb-placeholder">▶</span>';
+        return (
+          '<article class="strip-card" onclick="openItem(' + m.id + ')">' +
+            '<div class="strip-thumb">' + thumb + '</div>' +
+            '<div class="strip-meta-top">' +
+              '<span>' + m.year + '</span>' +
+              '<span class="star-text">★ ' + m.rate + '</span>' +
+            '</div>' +
+            '<div class="strip-title">' + m.title + '</div>' +
+            '<span class="strip-badge">' + m.lang + '</span>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function renderGenres() {
+      genreGrid.innerHTML = genres.map(function (g) {
+        const activeClass = state.genre === g ? "active" : "";
+        return '<button type="button" class="genre-btn ' + activeClass + '" onclick="toggleGenre(\'' + g + '\')">' + g + '</button>';
+      }).join("");
+    }
+
+    function renderGrid() {
+      const list = items.filter(function (m) {
+        const matchSearch = !state.search || m.title.toLowerCase().indexOf(state.search.toLowerCase()) !== -1;
+        const matchLang = !state.lang || m.lang === state.lang;
+        const matchGenre = !state.genre || m.genre === state.genre;
+        const matchYear = !state.year || m.year === state.year;
+        const matchTab = state.tab === "all" || (state.tab === "fav" && m.fav);
+        return matchSearch && matchLang && matchGenre && matchYear && matchTab;
+      });
+
+      gridHeading.textContent = state.genre || state.lang || (state.tab === "fav" ? "Favoriler" : "Eklediklerim");
+      gridCount.textContent = list.length + " Video";
+
+      if (!list.length) {
+        mainGrid.innerHTML = '<div class="empty-msg">Henüz video yok. Eklemek için <strong>+ Video Ekle</strong> butonuna bas.</div>';
+        return;
+      }
+
+      mainGrid.innerHTML = list.map(function (m) {
+        const posterHtml = m.poster
+          ? '<img src="' + m.poster + '" alt="' + m.title + '" loading="lazy" />'
+          : '<span class="poster-placeholder">▶</span>';
+        return (
+          '<article class="poster-card" onclick="openItem(' + m.id + ')">' +
+            '<div class="poster-box">' +
+              posterHtml +
+              '<div class="poster-overlay">' +
+                '<div class="poster-top-line">' +
+                  '<span>' + m.year + '</span>' +
+                  '<span class="star-text">★ ' + m.rate + '</span>' +
+                '</div>' +
+                '<div class="poster-title">' + m.title + '</div>' +
+                '<span class="poster-sub-badge">' + m.lang + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function openItem(id) {
+      const m = items.find(function (item) { return item.id === id; });
+      if (!m) return;
+      currentId = id;
+
+      document.getElementById("mTitle").textContent = m.title;
+      document.getElementById("mMeta").textContent = m.year + " • " + m.genre + " • " + m.lang + " • ★ " + m.rate;
+      document.getElementById("mDesc").textContent = m.desc || "";
+      favBtn.textContent = m.fav ? "★ Favoride" : "☆ Favori";
+
+      if (activePlayerUrl) {
+        URL.revokeObjectURL(activePlayerUrl);
+        activePlayerUrl = null;
+      }
+
+      const sourceUrl = sessionVideoUrls[id] || m.video;
+      if (sourceUrl) {
+        modalVideo.src = sourceUrl;
+      } else {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+      }
+
+      modal.classList.add("open");
+    }
+
+    function closePlayer() {
+      modal.classList.remove("open");
+      modalVideo.pause();
+    }
+
+    document.getElementById("closeModal").onclick = closePlayer;
+    modal.onclick = function (e) { if (e.target === modal) closePlayer(); };
+
+    document.getElementById("openAddBtn").onclick = function () {
+      pendingAddUrl = null;
+      document.getElementById("addVideoFileInput").value = "";
+      addPickedName.textContent = "Dosya seçilmedi";
+      addModal.classList.add("open");
+    };
+    document.getElementById("closeAddBtn").onclick = function () { addModal.classList.remove("open"); };
+    addModal.onclick = function (e) { if (e.target === addModal) addModal.classList.remove("open"); };
+
+    document.getElementById("addVideoFileInput").onchange = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (pendingAddUrl) URL.revokeObjectURL(pendingAddUrl);
+      pendingAddUrl = URL.createObjectURL(file);
+      addPickedName.textContent = file.name;
+    };
+
+    document.getElementById("videoFileInput").onchange = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (activePlayerUrl) URL.revokeObjectURL(activePlayerUrl);
+      activePlayerUrl = URL.createObjectURL(file);
+      if (currentId !== null) {
+        sessionVideoUrls[currentId] = activePlayerUrl;
+      }
+      modalVideo.src = activePlayerUrl;
+      modalVideo.play();
+    };
+
+    favBtn.onclick = function () {
+      const m = items.find(function (item) { return item.id === currentId; });
+      if (!m) return;
+      m.fav = !m.fav;
+      persist();
+      favBtn.textContent = m.fav ? "★ Favoride" : "☆ Favori";
+      renderGrid();
+    };
+
+    document.getElementById("delBtn").onclick = function () {
+      if (sessionVideoUrls[currentId]) {
+        URL.revokeObjectURL(sessionVideoUrls[currentId]);
+        delete sessionVideoUrls[currentId];
+      }
+      items = items.filter(function (item) { return item.id !== currentId; });
+      persist();
+      closePlayer();
+      renderStrip();
+      renderGrid();
+    };
+
+    document.getElementById("addForm").onsubmit = function (e) {
+      e.preventDefault();
+      const newId = Date.now();
+      if (pendingAddUrl) {
+        sessionVideoUrls[newId] = pendingAddUrl;
+        pendingAddUrl = null;
+      }
+      items.unshift({
+        id: newId,
+        title: document.getElementById("fTitle").value.trim(),
+        year: document.getElementById("fYear").value.trim() || "2026",
+        rate: document.getElementById("fRate").value.trim() || "8.0",
+        genre: document.getElementById("fGenre").value,
+        lang: document.getElementById("fLang").value,
+        poster: document.getElementById("fPoster").value.trim(),
+        video: document.getElementById("fVideo").value.trim(),
+        desc: document.getElementById("fDesc").value.trim(),
+        fav: false
+      });
+      persist();
+      e.target.reset();
+      addPickedName.textContent = "Dosya seçilmedi";
+      addModal.classList.remove("open");
+      renderStrip();
+      renderGrid();
+    };
+
+    function toggleGenre(g) {
+      state.genre = state.genre === g ? "" : g;
+      renderGenres();
+      renderGrid();
+    }
+
+    function resetFilters() {
+      state = { tab: "all", search: "", lang: "", genre: "", year: "" };
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".tab-btn").forEach(function (b, i) { b.classList.toggle("active", i === 0); });
+      document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.remove("active"); });
+      renderGenres();
+      renderGrid();
+    }
+
+    document.getElementById("resetHome").onclick = function (e) { e.preventDefault(); resetFilters(); };
+    document.getElementById("navAll").onclick = resetFilters;
+    document.getElementById("nav2026").onclick = function () {
+      state.year = state.year === "2026" ? "" : "2026";
+      renderGrid();
+    };
+
+    document.getElementById("searchInput").oninput = function (e) {
+      state.search = e.target.value.trim();
+      renderGrid();
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        renderGrid();
+      };
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const l = btn.dataset.lang;
+        state.lang = state.lang === l ? "" : l;
+        document.querySelectorAll(".lang-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.lang === state.lang);
+        });
+        renderGrid();
+      };
+    });
+
+    document.getElementById("stripPrev").onclick = function () {
+      topStrip.scrollBy({ left: -240, behavior: "smooth" });
+    };
+    document.getElementById("stripNext").onclick = function () {
+      topStrip.scrollBy({ left: 240, behavior: "smooth" });
+    };
+
+    renderStrip();
+    renderGenres();
+    renderGrid();
+  </script>
+</body>
+</html
